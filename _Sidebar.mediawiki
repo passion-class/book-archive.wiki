@@ -1,7 +1,7 @@
 <details>
 <summary>🔥 열정반 Project 🔥</summary>
 <div markdown="1">
-- [[📚 책 관리 시스템|🔥Passion Class🔥Book-archive project]]
+- [[📚 책 관리 시스템|Home]] </br>
 - [[🗂️ Database 구성|🗂️ Database 구성]]
 </div>
 </details>
