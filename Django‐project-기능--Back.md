@@ -1,11 +1,23 @@
 👤 USERS
 
 🔗 시스템 로직 -> views.py
-- 회원가입
-   - 사용자가 입력한 정보로 계정 생성
-   - 비밀번호는 해싱 처리하여 저장
-- 회원정보 조회
-  - 로그인한 사용자의 정보를 출력
+
+🔐 인증 시스템
+- Django 기본 Session Authentication 사용 (세션 기반 로그인)
+- 로그인한 사용자만 회원정보 페이지 접근 가능 @login_required
+- 메시지 프레임워크를 활용한 사용자 피드백 처리
+
+ 📝 회원가입 
+기능 설명
+- 사용자가 입력한 회원정보를 기반으로 새 유저 생성
+- 회원가입 성공 시 로그인 페이지로 리다이렉트
+- 폼 유효성 검사 실패시 에러 메시지 출력
+
+👤 회원정보 조회 
+기능 설명
+- 로그인한 사용자의 username, email 정보를 출력
+- get 요청만 허용됨
+- 로그인 상태를 전제로 함 @login_required
 
 📚 BOOKS
 🗂️ Form >>> forms.py
@@ -13,12 +25,16 @@
 
 🌐 Google Books API >>> utils.py
 사용자 입력을 기반으로 Google Books API 호출
+- API : https://www.googleapis.com/books/v1/volumes
+- 검색 조건 : 제목 기준 검색
 
-검색 결과(책 제목, 저자, 이미지, 설명 등)를 받아옴
+검색 결과(책 제목, 저자, 이미지, 설명 등)를 받아옴(api 키값 기준)
 
 🛢️ Models 정의 >>> models.py
 - 책 정보를 저장하는 모델 정의
   - 예: 제목,저자,썸네일, ISBN 등 
+모델 특징
+- google books api 응답에 맞춘 필드
 
  📖 책 검색 — search_book(request)
 기능 설명
